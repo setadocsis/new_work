@@ -1,0 +1,126 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список студентов</title>
+
+    <!-- Внешний CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        .container {
+            width: 60%;
+            margin: 50px auto;
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            margin: 10px 0;
+            padding: 12px;
+            background-color: #e9f2ff;
+            border-radius: 8px;
+        }
+
+        li:hover {
+            background-color: #d0e4ff;
+        }
+
+        .student-card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .student-card img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .student-name {
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 16px;
+        }
+
+        .student-group {
+            color: #555;
+        }
+
+        a {
+            text-decoration: none;
+            color: #1a73e8;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .no-photo {
+            width: 80px;
+            height: 80px;
+            background-color: #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-size: 12px;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Список студентов</h1>
+
+        <ul>
+            {% for student in students %}
+                <li>
+                    <div class="student-card">
+
+                        {% if student.photo %}
+                            <img src="{{ student.photo.url }}" alt="Фото студента">
+                        {% else %}
+                            <div class="no-photo">Нет фото</div>
+                        {% endif %}
+
+                        <div>
+                            <div class="student-name">
+                                {{ student.first_name }} {{ student.last_name }}
+                            </div>
+
+                            <div class="student-group">
+                                Группа: {{ student.group }}
+                            </div>
+
+                            <div>
+                                <a href="{% url 'student_detail' student.id %}">Подробнее</a> | 
+                                <a href="{% url 'edit_student' student.id %}">Редактировать</a> | 
+                                <a href="{% url 'delete_student' student.id %}">Удалить</a>
+                            </div>
+                        </div>
+
+                    </div>
+                </li>
+            {% empty %}
+                <li>Студенты отсутствуют</li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список студентов</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .group {
+            color: #7f8c8d;
+            margin-bottom: 10px;
+        }
+
+        .clubs {
+            margin-top: 10px;
+        }
+
+        .clubs ul {
+            padding-left: 20px;
+        }
+
+        .clubs li {
+            background: #e3f2fd;
+            display: inline-block;
+            padding: 5px 10px;
+            margin: 3px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .no-clubs {
+            color: #aaa;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+<form method="POST" action="{% url 'logout' %}" style="display: inline">
+					{% csrf_token %}
+					<button type="submit">Выйти</button>
+				</form>
+<div class="container">
+    <h1>Список студентов</h1>
+
+    {% for student in students %}
+        <div class="card">
+            <div class="name">
+                {{ student.first_name }} {{ student.last_name }}
+            </div>
+
+            <div class="group">
+                Группа: {{ student.group.name }}
+            </div>
+
+            <div class="clubs">
+                <strong>Кружки:</strong><br>
+
+                {% if student.clubs.all %}
+                    <ul>
+                        {% for club in student.clubs.all %}
+                            <li>{{ club.name }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <span class="no-clubs">Нет кружков</span>
+                {% endif %}
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+</body>
+</html>
